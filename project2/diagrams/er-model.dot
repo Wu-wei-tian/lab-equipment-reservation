@@ -2,50 +2,50 @@ digraph LabEquipmentReservationER {
   graph [
     rankdir=LR, newrank=true, splines=polyline, nodesep=0.52, ranksep=1.00,
     pad=0.33, bgcolor="#F6F8FC", charset="UTF-8", labelloc=t,
-    label=<<FONT FACE="Arial" COLOR="#14243A" POINT-SIZE="23"><B>Lab equipment reservation · ER model</B></FONT><BR/><FONT FACE="Arial" COLOR="#455870" POINT-SIZE="12">PK primary key · FK foreign key · UQ unique · ? nullable. Edge labels read parent cardinality : child cardinality.</FONT>>
+    label=<<FONT FACE="Microsoft YaHei" COLOR="#14243A" POINT-SIZE="23"><B>实验室设备在线预约系统 · 实体关系图</B></FONT><BR/><FONT FACE="Microsoft YaHei" COLOR="#455870" POINT-SIZE="12">连线数字依次表示父端和子端的关联数量。主键、外键、唯一和可空约束均标在字段旁。</FONT>>
   ];
-  node [shape=plain, fontname="Arial", fontcolor="#15273F"];
-  edge [fontname="Arial", fontsize=11, color="#526B89", fontcolor="#274663", arrowsize=0.64, penwidth=1.42];
+  node [shape=plain, fontname="Microsoft YaHei", fontcolor="#15273F"];
+  edge [fontname="Microsoft YaHei", fontsize=11, color="#526B89", fontcolor="#274663", arrowsize=0.64, penwidth=1.42];
 
   roles [label=<
     <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>roles</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   role_id<BR ALIGN="LEFT"/>UQ   role_code<BR ALIGN="LEFT"/>     role_name</FONT></TD></TR>
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>角色</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">角色编号（主键）</TD></TR><TR><TD ALIGN="LEFT">角色代码（唯一）</TD></TR><TR><TD ALIGN="LEFT">角色名称</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   permissions [label=<
     <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>permissions</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   permission_id<BR ALIGN="LEFT"/>UQ   permission_code<BR ALIGN="LEFT"/>     description</FONT></TD></TR>
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>权限</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">权限编号（主键）</TD></TR><TR><TD ALIGN="LEFT">权限代码（唯一）</TD></TR><TR><TD ALIGN="LEFT">权限说明</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   role_permissions [label=<
     <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>role_permissions</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK/FK  role_id<BR ALIGN="LEFT"/>PK/FK  permission_id<BR ALIGN="LEFT"/>       granted_at</FONT></TD></TR>
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>角色权限</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">角色编号（主键、外键）</TD></TR><TR><TD ALIGN="LEFT">权限编号（主键、外键）</TD></TR><TR><TD ALIGN="LEFT">授权时间</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   app_users [label=<
     <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>app_users</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   user_id<BR ALIGN="LEFT"/>UQ   campus_no<BR ALIGN="LEFT"/>     display_name<BR ALIGN="LEFT"/>     password_hash<BR ALIGN="LEFT"/>FK   role_id<BR ALIGN="LEFT"/>     is_enabled<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>用户</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">用户编号（主键）</TD></TR><TR><TD ALIGN="LEFT">校园账号编号（唯一）</TD></TR><TR><TD ALIGN="LEFT">显示姓名</TD></TR><TR><TD ALIGN="LEFT">密码哈希</TD></TR><TR><TD ALIGN="LEFT">角色编号（外键）</TD></TR><TR><TD ALIGN="LEFT">启用标记</TD></TR><TR><TD ALIGN="LEFT">创建时间</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   equipment_categories [label=<
     <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment_categories</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   category_id<BR ALIGN="LEFT"/>UQ   category_code<BR ALIGN="LEFT"/>UQ   category_name</FONT></TD></TR>
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>设备分类</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">分类编号（主键）</TD></TR><TR><TD ALIGN="LEFT">分类代码（唯一）</TD></TR><TR><TD ALIGN="LEFT">分类名称（唯一）</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   equipment [label=<
     <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   equipment_id<BR ALIGN="LEFT"/>UQ   asset_tag<BR ALIGN="LEFT"/>FK   category_id<BR ALIGN="LEFT"/>     equipment_name<BR ALIGN="LEFT"/>     location<BR ALIGN="LEFT"/>     status<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>设备</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">设备编号（主键）</TD></TR><TR><TD ALIGN="LEFT">资产标签（唯一）</TD></TR><TR><TD ALIGN="LEFT">分类编号（外键）</TD></TR><TR><TD ALIGN="LEFT">设备名称</TD></TR><TR><TD ALIGN="LEFT">存放位置</TD></TR><TR><TD ALIGN="LEFT">状态</TD></TR><TR><TD ALIGN="LEFT">创建时间</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   equipment_unavailable_periods [label=<
     <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment_unavailable_periods</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   period_id<BR ALIGN="LEFT"/>FK   equipment_id<BR ALIGN="LEFT"/>FK   created_by_user_id<BR ALIGN="LEFT"/>     start_at<BR ALIGN="LEFT"/>     end_at<BR ALIGN="LEFT"/>     reason<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>设备停用时段</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">停用时段编号（主键）</TD></TR><TR><TD ALIGN="LEFT">设备编号（外键）</TD></TR><TR><TD ALIGN="LEFT">登记人编号（外键）</TD></TR><TR><TD ALIGN="LEFT">开始时间</TD></TR><TR><TD ALIGN="LEFT">结束时间</TD></TR><TR><TD ALIGN="LEFT">停用原因</TD></TR><TR><TD ALIGN="LEFT">创建时间</TD></TR></TABLE></TD></TR>
     </TABLE>>];
   reservations [label=<
     <TABLE BORDER="1" COLOR="#C5B4D6" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
-      <TR><TD BGCOLOR="#574174" ALIGN="LEFT"><FONT COLOR="white"><B>reservations</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   reservation_id<BR ALIGN="LEFT"/>FK   equipment_id<BR ALIGN="LEFT"/>FK   user_id<BR ALIGN="LEFT"/>     start_at<BR ALIGN="LEFT"/>     end_at<BR ALIGN="LEFT"/>     status<BR ALIGN="LEFT"/>     created_at<BR ALIGN="LEFT"/>FK ? cancelled_by_user_id<BR ALIGN="LEFT"/>   ? cancelled_at<BR ALIGN="LEFT"/>   ? cancel_reason</FONT></TD></TR>
+      <TR><TD BGCOLOR="#574174" ALIGN="LEFT" WIDTH="196"><FONT COLOR="white"><B>预约</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="1"><TR><TD ALIGN="LEFT">预约编号（主键）</TD></TR><TR><TD ALIGN="LEFT">设备编号（外键）</TD></TR><TR><TD ALIGN="LEFT">用户编号（外键）</TD></TR><TR><TD ALIGN="LEFT">开始时间</TD></TR><TR><TD ALIGN="LEFT">结束时间</TD></TR><TR><TD ALIGN="LEFT">状态</TD></TR><TR><TD ALIGN="LEFT">创建时间</TD></TR><TR><TD ALIGN="LEFT">取消人编号（外键、可空）</TD></TR><TR><TD ALIGN="LEFT">取消时间（可空）</TD></TR><TR><TD ALIGN="LEFT">取消原因（可空）</TD></TR></TABLE></TD></TR>
     </TABLE>>];
 
   { rank=same; permissions; roles; equipment_categories; }
@@ -55,13 +55,13 @@ digraph LabEquipmentReservationER {
   role_permissions -> app_users -> equipment [style=invis, weight=12];
   reservations -> equipment_unavailable_periods [style=invis, weight=12];
 
-  permissions -> role_permissions [label=" granted via  1 : 0..N", color="#486A9F"];
-  roles -> role_permissions [label=" grants  1 : 0..N", color="#486A9F"];
-  roles -> app_users [label=" assigned to  1 : 0..N", color="#486A9F", weight=3];
-  equipment_categories -> equipment [label=" classifies  1 : 0..N", color="#2D7A78", weight=3];
-  app_users -> reservations [label=" owns  1 : 0..N", color="#76518D"];
-  app_users -> reservations [label=" cancels  0..1 : 0..N", color="#76518D"];
-  equipment -> reservations [label=" booked in  1 : 0..N", color="#76518D"];
-  equipment -> equipment_unavailable_periods [label=" blocked by  1 : 0..N", color="#2D7A78", weight=3];
-  app_users -> equipment_unavailable_periods [label=" creates  1 : 0..N", color="#2D7A78"];
+  permissions -> role_permissions [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">关联授权　1 对 0～多</TD></TR></TABLE>>, color="#486A9F"];
+  roles -> role_permissions [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">包含授权　1 对 0～多</TD></TR></TABLE>>, color="#486A9F"];
+  roles -> app_users [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">分配账户　1 对 0～多</TD></TR></TABLE>>, color="#486A9F", weight=3];
+  equipment_categories -> equipment [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">归类　1 对 0～多</TD></TR></TABLE>>, color="#2D7A78", weight=3];
+  app_users -> reservations [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">归属　1 对 0～多</TD></TR></TABLE>>, color="#76518D"];
+  app_users -> reservations [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">取消　0～1 对 0～多</TD></TR></TABLE>>, color="#76518D"];
+  equipment -> reservations [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">预约　1 对 0～多</TD></TR></TABLE>>, color="#76518D"];
+  equipment -> equipment_unavailable_periods [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">停用　1 对 0～多</TD></TR></TABLE>>, color="#2D7A78", weight=3];
+  app_users -> equipment_unavailable_periods [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F6F8FC"><TR><TD WIDTH="115">登记　1 对 0～多</TD></TR></TABLE>>, color="#2D7A78"];
 }

@@ -14,7 +14,7 @@ digraph LabEquipmentReservationArchitecture {
     </TABLE>>];
   subgraph cluster_backend {
     label=<<FONT FACE="Arial" COLOR="#274663" POINT-SIZE="13"><B>One deployable Java backend</B></FONT>>;
-    style="rounded,filled"; color="#9BAECB"; fillcolor="#E7EEF8"; margin=18;
+    labeljust=l; style="rounded,filled"; color="#9BAECB"; fillcolor="#E7EEF8"; margin=18;
     api [label=<
       <TABLE BORDER="1" COLOR="#A8B9CC" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
         <TR><TD BGCOLOR="#244B7A" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Interface layer · HTTP/JSON controllers</B></FONT></TD></TR>

@@ -1,0 +1,62 @@
+MySQL Community Server 8.4.11
+Applied project2/database/schema.sql to a clean instance via the MySQL command line.
+DDL process exit code: 0
+
+--------------
+SELECT VERSION() AS mysql_version, DATABASE() AS schema_name
+--------------
+
++---------------+---------------------------+
+| mysql_version | schema_name               |
++---------------+---------------------------+
+| 8.4.11        | lab_equipment_reservation |
++---------------+---------------------------+
+--------------
+SHOW TABLES
+--------------
+
++-------------------------------------+
+| Tables_in_lab_equipment_reservation |
++-------------------------------------+
+| app_users                           |
+| equipment                           |
+| equipment_categories                |
+| equipment_unavailable_periods       |
+| permissions                         |
+| reservations                        |
+| role_permissions                    |
+| roles                               |
++-------------------------------------+
+--------------
+SELECT COUNT(*) AS table_count, SUM(ENGINE = 'InnoDB') AS innodb_count
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+--------------
+
++-------------+--------------+
+| table_count | innodb_count |
++-------------+--------------+
+|           8 |            8 |
++-------------+--------------+
+--------------
+SELECT CONSTRAINT_TYPE, COUNT(*) AS constraint_count
+FROM information_schema.TABLE_CONSTRAINTS
+WHERE TABLE_SCHEMA = DATABASE()
+GROUP BY CONSTRAINT_TYPE
+ORDER BY CONSTRAINT_TYPE
+--------------
+
++-----------------+------------------+
+| CONSTRAINT_TYPE | constraint_count |
++-----------------+------------------+
+| CHECK           |                6 |
+| FOREIGN KEY     |                9 |
+| PRIMARY KEY     |                8 |
+| UNIQUE          |                6 |
++-----------------+------------------+
+
+PASS: 43 commented fields, 8 primary keys, 9 foreign keys, 6 UNIQUE and 6 CHECK constraints.
+PASS: Duplicate role grant, orphan permission, empty downtime and incomplete cancellation rejected.
+PASS: Same-device writer locked out, other device available, committed overlap found.
+PASS: Adjacent booking allowed by the overlap predicate and downtime overlap detected.
+PASS: Valid cancellation preserves the record and removes its interval from active occupancy.

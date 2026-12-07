@@ -1,0 +1,46 @@
+digraph LabEquipmentReservationArchitecture {
+  graph [
+    rankdir=TB, splines=ortho, nodesep=0.50, ranksep=0.50,
+    pad=0.34, bgcolor="#F6F8FC", charset="UTF-8", labelloc=t,
+    label=<<FONT FACE="Arial" POINT-SIZE="22" COLOR="#14243A"><B>Lab equipment reservation · layered architecture</B></FONT><BR/><FONT FACE="Arial" POINT-SIZE="12" COLOR="#455870">Arrows show one-way runtime calls. Java repository adapters implement ports owned by the business layer.</FONT>>
+  ];
+  node [shape=plain, fontname="Arial", fontcolor="#14243A"];
+  edge [color="#3B5778", penwidth=1.8, arrowsize=0.72];
+
+  presentation [label=<
+    <TABLE BORDER="1" COLOR="#A8B9CC" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
+      <TR><TD BGCOLOR="#29496F" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Presentation · browser and static UI</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Equipment search, availability, booking and cancellation forms, admin pages</TD></TR>
+    </TABLE>>];
+  subgraph cluster_backend {
+    label=<<FONT FACE="Arial" COLOR="#274663" POINT-SIZE="13"><B>One deployable Java backend</B></FONT>>;
+    style="rounded,filled"; color="#9BAECB"; fillcolor="#E7EEF8"; margin=18;
+    api [label=<
+      <TABLE BORDER="1" COLOR="#A8B9CC" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
+        <TR><TD BGCOLOR="#244B7A" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Interface layer · HTTP/JSON controllers</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">Resolve session, verify CSRF token, validate input and map HTTP responses</TD></TR>
+      </TABLE>>];
+    business [label=<
+      <TABLE BORDER="1" COLOR="#9DBAB9" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
+        <TR><TD COLSPAN="3" BGCOLOR="#176260" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Business layer · use cases, access rules and transaction boundaries</B></FONT></TD></TR>
+        <TR>
+          <TD WIDTH="200" ALIGN="LEFT" BORDER="1" COLOR="#D5E4E2"><B>Accounts and RBAC</B><BR ALIGN="LEFT"/>Permission and ownership checks</TD>
+          <TD WIDTH="200" ALIGN="LEFT" BORDER="1" COLOR="#D5E4E2"><B>Equipment inventory</B><BR ALIGN="LEFT"/>Catalog, status and downtime</TD>
+          <TD WIDTH="200" ALIGN="LEFT" BORDER="1" COLOR="#D5E4E2"><B>Reservations</B><BR ALIGN="LEFT"/>Availability, create and cancel</TD>
+        </TR>
+      </TABLE>>];
+    persistence [label=<
+      <TABLE BORDER="1" COLOR="#AEABC7" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
+        <TR><TD BGCOLOR="#534370" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Data access layer · MySQL repository adapters</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">Parameterized SQL, mapping and device-row locking through repository ports</TD></TR>
+      </TABLE>>];
+    api -> business -> persistence;
+  }
+  mysql [label=<
+    <TABLE BORDER="1" COLOR="#A8B9CC" CELLSPACING="0" CELLBORDER="0" CELLPADDING="11" BGCOLOR="white">
+      <TR><TD BGCOLOR="#284058" WIDTH="600" ALIGN="LEFT"><FONT COLOR="white"><B>Data store · MySQL / InnoDB</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">Private connection, relational constraints, indexes and atomic commits</TD></TR>
+    </TABLE>>];
+  presentation -> api;
+  persistence -> mysql;
+}

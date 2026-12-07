@@ -1,0 +1,67 @@
+digraph LabEquipmentReservationER {
+  graph [
+    rankdir=LR, newrank=true, splines=polyline, nodesep=0.52, ranksep=1.00,
+    pad=0.33, bgcolor="#F6F8FC", charset="UTF-8", labelloc=t,
+    label=<<FONT FACE="Arial" COLOR="#14243A" POINT-SIZE="23"><B>Lab equipment reservation · ER model</B></FONT><BR/><FONT FACE="Arial" COLOR="#455870" POINT-SIZE="12">PK primary key · FK foreign key · UQ unique · ? nullable. Edge labels read parent cardinality : child cardinality.</FONT>>
+  ];
+  node [shape=plain, fontname="Arial", fontcolor="#15273F"];
+  edge [fontname="Arial", fontsize=11, color="#526B89", fontcolor="#274663", arrowsize=0.64, penwidth=1.42];
+
+  roles [label=<
+    <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>roles</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   role_id<BR ALIGN="LEFT"/>UQ   role_code<BR ALIGN="LEFT"/>     role_name</FONT></TD></TR>
+    </TABLE>>];
+  permissions [label=<
+    <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>permissions</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   permission_id<BR ALIGN="LEFT"/>UQ   permission_code<BR ALIGN="LEFT"/>     description</FONT></TD></TR>
+    </TABLE>>];
+  role_permissions [label=<
+    <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>role_permissions</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK/FK  role_id<BR ALIGN="LEFT"/>PK/FK  permission_id<BR ALIGN="LEFT"/>       granted_at</FONT></TD></TR>
+    </TABLE>>];
+  app_users [label=<
+    <TABLE BORDER="1" COLOR="#A3B8D2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#1F4478" ALIGN="LEFT"><FONT COLOR="white"><B>app_users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   user_id<BR ALIGN="LEFT"/>UQ   campus_no<BR ALIGN="LEFT"/>     display_name<BR ALIGN="LEFT"/>     password_hash<BR ALIGN="LEFT"/>FK   role_id<BR ALIGN="LEFT"/>     is_enabled<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+    </TABLE>>];
+  equipment_categories [label=<
+    <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment_categories</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   category_id<BR ALIGN="LEFT"/>UQ   category_code<BR ALIGN="LEFT"/>UQ   category_name</FONT></TD></TR>
+    </TABLE>>];
+  equipment [label=<
+    <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   equipment_id<BR ALIGN="LEFT"/>UQ   asset_tag<BR ALIGN="LEFT"/>FK   category_id<BR ALIGN="LEFT"/>     equipment_name<BR ALIGN="LEFT"/>     location<BR ALIGN="LEFT"/>     status<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+    </TABLE>>];
+  equipment_unavailable_periods [label=<
+    <TABLE BORDER="1" COLOR="#92BEBB" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#176260" ALIGN="LEFT"><FONT COLOR="white"><B>equipment_unavailable_periods</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   period_id<BR ALIGN="LEFT"/>FK   equipment_id<BR ALIGN="LEFT"/>FK   created_by_user_id<BR ALIGN="LEFT"/>     start_at<BR ALIGN="LEFT"/>     end_at<BR ALIGN="LEFT"/>     reason<BR ALIGN="LEFT"/>     created_at</FONT></TD></TR>
+    </TABLE>>];
+  reservations [label=<
+    <TABLE BORDER="1" COLOR="#C5B4D6" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="white">
+      <TR><TD BGCOLOR="#574174" ALIGN="LEFT"><FONT COLOR="white"><B>reservations</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT FACE="Consolas">PK   reservation_id<BR ALIGN="LEFT"/>FK   equipment_id<BR ALIGN="LEFT"/>FK   user_id<BR ALIGN="LEFT"/>     start_at<BR ALIGN="LEFT"/>     end_at<BR ALIGN="LEFT"/>     status<BR ALIGN="LEFT"/>     created_at<BR ALIGN="LEFT"/>FK ? cancelled_by_user_id<BR ALIGN="LEFT"/>   ? cancelled_at<BR ALIGN="LEFT"/>   ? cancel_reason</FONT></TD></TR>
+    </TABLE>>];
+
+  { rank=same; permissions; roles; equipment_categories; }
+  { rank=same; role_permissions; app_users; equipment; }
+  { rank=same; reservations; equipment_unavailable_periods; }
+  permissions -> roles -> equipment_categories [style=invis, weight=12];
+  role_permissions -> app_users -> equipment [style=invis, weight=12];
+  reservations -> equipment_unavailable_periods [style=invis, weight=12];
+
+  permissions -> role_permissions [label=" granted via  1 : 0..N", color="#486A9F"];
+  roles -> role_permissions [label=" grants  1 : 0..N", color="#486A9F"];
+  roles -> app_users [label=" assigned to  1 : 0..N", color="#486A9F", weight=3];
+  equipment_categories -> equipment [label=" classifies  1 : 0..N", color="#2D7A78", weight=3];
+  app_users -> reservations [label=" owns  1 : 0..N", color="#76518D"];
+  app_users -> reservations [label=" cancels  0..1 : 0..N", color="#76518D"];
+  equipment -> reservations [label=" booked in  1 : 0..N", color="#76518D"];
+  equipment -> equipment_unavailable_periods [label=" blocked by  1 : 0..N", color="#2D7A78", weight=3];
+  app_users -> equipment_unavailable_periods [label=" creates  1 : 0..N", color="#2D7A78"];
+}

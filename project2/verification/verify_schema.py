@@ -24,9 +24,9 @@ def run_mysql(command, sql, expected_error=None):
     return result.stdout.strip()
 
 
-parser = argparse.ArgumentParser(description="Verify Project 2 using the MySQL CLI.")
-parser.add_argument("--mysql", type=Path, required=True, help="Path to mysql.exe")
-parser.add_argument("--pipe", required=True, help="Named pipe of the disposable MySQL instance")
+parser = argparse.ArgumentParser(description="使用 MySQL 命令行验证项目 2 数据库。")
+parser.add_argument("--mysql", type=Path, required=True, help="mysql.exe 的路径")
+parser.add_argument("--pipe", required=True, help="隔离 MySQL 实例的命名管道")
 args = parser.parse_args()
 mysql = [
     str(args.mysql), "--no-defaults", "--protocol=PIPE", f"--socket={args.pipe}",
@@ -38,9 +38,9 @@ require(
     run_mysql(mysql, """
         SELECT COUNT(*)
         FROM information_schema.COLUMNS
-        WHERE TABLE_SCHEMA = DATABASE() AND COLUMN_COMMENT <> '';
+        WHERE TABLE_SCHEMA = DATABASE() AND REGEXP_LIKE(COLUMN_COMMENT, '[一-龥]');
     """) == "43",
-    "Every schema field must have a column comment.",
+    "数据库中的 43 个字段均须有中文注释。",
 )
 require(
     run_mysql(mysql, """
@@ -51,7 +51,7 @@ require(
     """) == "CHECK\t6\nFOREIGN KEY\t9\nPRIMARY KEY\t8\nUNIQUE\t6",
     "The constraint inventory differs from the design.",
 )
-print("PASS: 43 commented fields, 8 primary keys, 9 foreign keys, 6 UNIQUE and 6 CHECK constraints.")
+print("通过 · 43 个字段均有中文注释，主键 8 个、外键 9 个、唯一约束 6 个、检查约束 6 个。")
 
 run_mysql(mysql, """
     START TRANSACTION;
@@ -93,7 +93,7 @@ negative_cases = [
 ]
 for error_number, negative_sql in negative_cases:
     run_mysql(mysql, "START TRANSACTION;\n" + negative_sql + "\nROLLBACK;", error_number)
-print("PASS: Duplicate role grant, orphan permission, empty downtime and incomplete cancellation rejected.")
+print("通过 · 重复授权、无效外键、零长度停用时段及不完整取消记录均被拒绝。")
 
 reservation_id = "00000000-0000-4000-8000-000000000001"
 lock_session = subprocess.Popen(
@@ -154,8 +154,8 @@ require(run_mysql(mysql, """
       AND start_at < '2099-01-05 12:30:00' AND end_at > '2099-01-05 11:30:00';
     ROLLBACK;
 """) == f"1\n{reservation_id}\n0\n1", "Half-open interval results differ from the design.")
-print("PASS: Same-device writer locked out, other device available, committed overlap found.")
-print("PASS: Adjacent booking allowed by the overlap predicate and downtime overlap detected.")
+print("通过 · 同一设备的第二个写入连接无法加锁，另一台设备可独立加锁，并能查到已提交的重叠预约。")
+print("通过 · 相邻预约不判为重叠，与设备停用时段交叠的预约被识别。")
 
 require(run_mysql(mysql, f"""
     SET SESSION time_zone = '+00:00';
@@ -171,4 +171,4 @@ require(run_mysql(mysql, f"""
       AND start_at < '2099-01-05 11:00:00' AND end_at > '2099-01-05 10:00:00';
     ROLLBACK;
 """) == "1\n1\n0", "Cancellation must leave a history record and release the interval.")
-print("PASS: Valid cancellation preserves the record and removes its interval from active occupancy.")
+print("通过 · 合法取消保留历史记录，已取消时段退出有效占用计算。")

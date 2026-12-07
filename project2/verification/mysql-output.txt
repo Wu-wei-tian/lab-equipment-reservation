@@ -1,16 +1,15 @@
-MySQL Community Server 8.4.11
-Applied project2/database/schema.sql to a clean instance via the MySQL command line.
-DDL process exit code: 0
+MySQL 社区版 8.4.11。用命令行在空数据库执行项目 2 建表脚本。
+建表脚本退出码为 0。
 
 --------------
-SELECT VERSION() AS mysql_version, DATABASE() AS schema_name
+SELECT VERSION() AS `数据库版本`, DATABASE() AS `数据库名称`
 --------------
 
-+---------------+---------------------------+
-| mysql_version | schema_name               |
-+---------------+---------------------------+
-| 8.4.11        | lab_equipment_reservation |
-+---------------+---------------------------+
++-----------------+---------------------------+
+| 数据库版本      | 数据库名称                |
++-----------------+---------------------------+
+| 8.4.11          | lab_equipment_reservation |
++-----------------+---------------------------+
 --------------
 SHOW TABLES
 --------------
@@ -28,35 +27,33 @@ SHOW TABLES
 | roles                               |
 +-------------------------------------+
 --------------
-SELECT COUNT(*) AS table_count, SUM(ENGINE = 'InnoDB') AS innodb_count
+SELECT COUNT(*) AS `数据表数`, SUM(ENGINE = 'InnoDB') AS `事务存储引擎表数`
 FROM information_schema.TABLES
 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
 --------------
 
-+-------------+--------------+
-| table_count | innodb_count |
-+-------------+--------------+
-|           8 |            8 |
-+-------------+--------------+
++--------------+--------------------------+
+| 数据表数     | 事务存储引擎表数         |
++--------------+--------------------------+
+|            8 |                        8 |
++--------------+--------------------------+
 --------------
-SELECT CONSTRAINT_TYPE, COUNT(*) AS constraint_count
+SELECT SUM(CONSTRAINT_TYPE = 'PRIMARY KEY') AS `主键`,
+       SUM(CONSTRAINT_TYPE = 'FOREIGN KEY') AS `外键`,
+       SUM(CONSTRAINT_TYPE = 'UNIQUE') AS `唯一约束`,
+       SUM(CONSTRAINT_TYPE = 'CHECK') AS `检查约束`
 FROM information_schema.TABLE_CONSTRAINTS
 WHERE TABLE_SCHEMA = DATABASE()
-GROUP BY CONSTRAINT_TYPE
-ORDER BY CONSTRAINT_TYPE
 --------------
 
-+-----------------+------------------+
-| CONSTRAINT_TYPE | constraint_count |
-+-----------------+------------------+
-| CHECK           |                6 |
-| FOREIGN KEY     |                9 |
-| PRIMARY KEY     |                8 |
-| UNIQUE          |                6 |
-+-----------------+------------------+
++--------+--------+--------------+--------------+
+| 主键   | 外键   | 唯一约束     | 检查约束     |
++--------+--------+--------------+--------------+
+|      8 |      9 |            6 |            6 |
++--------+--------+--------------+--------------+
 
-PASS: 43 commented fields, 8 primary keys, 9 foreign keys, 6 UNIQUE and 6 CHECK constraints.
-PASS: Duplicate role grant, orphan permission, empty downtime and incomplete cancellation rejected.
-PASS: Same-device writer locked out, other device available, committed overlap found.
-PASS: Adjacent booking allowed by the overlap predicate and downtime overlap detected.
-PASS: Valid cancellation preserves the record and removes its interval from active occupancy.
+通过 · 43 个字段均有中文注释，主键 8 个、外键 9 个、唯一约束 6 个、检查约束 6 个。
+通过 · 重复授权、无效外键、零长度停用时段及不完整取消记录均被拒绝。
+通过 · 同一设备的第二个写入连接无法加锁，另一台设备可独立加锁，并能查到已提交的重叠预约。
+通过 · 相邻预约不判为重叠，与设备停用时段交叠的预约被识别。
+通过 · 合法取消保留历史记录，已取消时段退出有效占用计算。
